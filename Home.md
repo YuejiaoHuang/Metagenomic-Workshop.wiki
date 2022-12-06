@@ -80,7 +80,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  ```
 ## Metagenomic screening
 
-1. Load the working environment and make a folder to for the results 
+1. Load the working environment and make a folder for the results 
  ```
  mkdir Metaphlan
  cd Metaphlan
@@ -136,37 +136,73 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  ```
 
  * Check the merged abundance file
- * Modify the output for the downstream visualization.
- 
+  ```
+  head merge.metaphlan4.txt
  ```
- 
- sed -n "2,2p" merge.metaphlan4_add_viruses.txt | cat - modify.merge.metaphlan4_add_viruses.txt | cut -f 1,3-5 | sed 's/.metaphlan4//g' 
+
+ <details><summary>Click</summary>
+
+  #mpa_v30_CHOCOPhlAn_201901 
+ | clade_name | NCBI_tax_id | MSW-2765.metaphlan4 | HOR-1.metaphlan4 | GIL-1.metaphlan4 |
+ | --- | --- | --- | --- | --- |
+ | k__Archaea | 2157 | 0.07268 | 0.27318 | 0.13221 |
+ | k__Archaea\|p__Candidatus_Bathyarchaeota | 2157\|928852 | 0.02647 | 0 | 0.01343 |
+ | k__Archaea\|p__Candidatus_Bathyarchaeota\|c__Candidatus_Bathyarchaeota_unclassified | 2157\|928852\| | 0.02647 | 0 | 0.01343 |
+ | k__Archaea\|p__Candidatus_Bathyarchaeota\|c__Candidatus_Bathyarchaeota_unclassified\|o__Candidatus_Bathyarchaeota_unclassified | 2157\|928852\|\| | 0.02647 | 0 | 0.01343 | 
+ | k__Archaea\|p__Candidatus_Bathyarchaeota\|c__Candidatus_Bathyarchaeota_unclassified\|o__Candidatus_Bathyarchaeota_unclassified\|f__Candidatus_Bathyarchaeota_unclassified | 2157\|928852\|\|\| | 0.02647 | 0 | 0.01343 | 
+ | k__Archaea\|p__Candidatus_Bathyarchaeota\|c__Candidatus_Bathyarchaeota_unclassified\|o__Candidatus_Bathyarchaeota_unclassified\|f__Candidatus_Bathyarchaeota_unclassified\|g__Candidatus_Bathyarchaeota_unclassified | 2157\|928852\|\|\|\| | 0.02647 | 0 | 0.01343 | 
+ | k__Archaea\|p__Candidatus_Bathyarchaeota\|c__Candidatus_Bathyarchaeota_unclassified\|o__Candidatus_Bathyarchaeota_unclassified\|f__Candidatus_Bathyarchaeota_unclassified\|g__Candidatus_Bathyarchaeota_unclassified\|s__Candidatus_Bathyarchaeota_archaeon_CG_4_8_14_3_um_filter_42_8 | 2157\|928852\|\|\|\|\|1974384 | 0.02647 | 0 | 0 | 
+ | k__Archaea\|p__Candidatus_Bathyarchaeota\|c__Candidatus_Bathyarchaeota_unclassified\|o__Candidatus_Bathyarchaeota_unclassified\|f__Candidatus_Bathyarchaeota_unclassified\|g__Candidatus_Bathyarchaeota_unclassified\|s__Candidatus_Bathyarchaeota_archaeon_RBG_13_46_16b | 2157\|928852\|\|\|\|\|1797378 | 0 | 0 | 0.01343 | 
+
+ </details>
+
+ * Modify the output for the downstream visualization. 
  ```
+ grep -E "(^ID)|(s__)" merge.metaphlan4_add_viruses.txt | grep -v "t__" | sed "s/.*s__//g" > modify.merge.metaphlan4.txt
+ sed -n "2,2p" merge.metaphlan4_add_viruses.txt | cat - modify.merge.metaphlan4.txt | cut -f 1,3-5 | sed 's/.metaphlan4//g' > final.merge.metaphlan4.txt
+ ```
+ * Check the modified abundance file
+ ```
+ head final.merge.metaphlan4.txt
+ ```
+
+ <details><summary>Click</summary>
+
+ | clade_name | MSW-2765 | HOR-1 | GIL-1 |
+ | --- | --- | --- | --- |
+ | Candidatus_Bathyarchaeota_archaeon_CG_4_8_14_3_um_filter_42_8 | 0.02647 |0 | 0 |
+ | Candidatus_Bathyarchaeota_archaeon_RBG_13_46_16b | 0 | 0 | 0.01343 | 
+ | Candidatus_Lokiarchaeota_archaeon_CR_4 | 0.0462 | 0.27318 | 0.11878 | 
+ | Pyrinomonas_methylaliphatogenes | 0.08442 | 0 | 0 | 
+ | Actinobaculum_sp_oral_taxon_183 | 0.57967 | 0.10377 | 0 | 
+ | Actinomyces_georgiae | 0.00688 | 0 | 0 | 
+ | Actinomyces_graevenitzii | 0 | 0.25428 | 0 | 
+ | Actinomyces_johnsonii | 0.11789 | 0.05306 | 0 | 
+ | Actinomyces_meyeri | 0.09658 | 0 | 0 | 
+
+ </details>
+
 4. Visualize the abundance profiles
 
  Here, hclust2 is applied to generate the heatmap plot for the merged metaphlan abundance profiles. 
 
  ```
  conda deactivate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
- conda activate hclust2
+ conda activate /home/hsf378/.conda/envs/hclust2
  hclust2.py \
-  -i merge.metaphlan4.txt \
-  -o merge.sqrt_scale.png \
-  --skip_rows 1 \
+  -i final.merge.metaphlan4.txt \
+  -o metaphlan4.sqrt_scale.png \
   --ftop 50 \
-  --f_dist_f correlation \
+  --f_dist_f braycurtis \
   --s_dist_f braycurtis \
-  --cell_aspect_ratio 9 \
-  -s --fperc 99 \
-  --flabel_size 4 \
-  --legend_file merge.sqrt_scale.legend.png \
+  --cell_aspect_ratio 0.5 \
+  -l --flabel_size 2 \
   --max_flabel_len 100 \
-  --metadata_height 0.075 \
-  --no_slabels \
-  --dpi 300 \
-  --slinkage complete
+  --max_slabel_len 100 \
+  --slabel_size 2 \
+  --dpi 1000 \
  ```
-
+ 
 ## Validation and Authentication
 
 ## Visualization
