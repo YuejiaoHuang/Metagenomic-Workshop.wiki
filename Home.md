@@ -125,12 +125,17 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  ```
 > **Note:**
 > Before you run the scripts, remember to load the conda environment by using the command: `conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/`
+ 
+ * check the output files
+ 
 
 3. Merge all output tables
  
  ```
  merge_metaphlan_tables.py *.metaphlan4.txt > merge.metaphlan4.txt 
  ```
+ * check the merged abundance file
+
 
 4. Visualize the abundance profiles
 
