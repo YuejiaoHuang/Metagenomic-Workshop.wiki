@@ -131,11 +131,11 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 
   <details><summary>Extend to check files within the folder</summary>
 
->   GIL-1.bowtie2.out 
->   GIL-1.metaphlan4.txt 
->   HOR-1.bowtie2.out
->   MSW-2765.metaphlan4.txt
->   MSW-2765.bowtie2.out
+>   GIL-1.bowtie2.out \n
+>   GIL-1.metaphlan4.txt  \n
+>   HOR-1.bowtie2.out \n
+>   MSW-2765.metaphlan4.txt \n
+>   MSW-2765.bowtie2.out \n
 >   MSW-2765.metaphlan4.txt
 
   </details>
