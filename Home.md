@@ -144,7 +144,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 
 <details><summary>Click</summary>
  | header of reads | assigned taxa_referene genome |
- | :-- | --- |
+ | :--- | :--- |
  | M_A00706:484:H25WWDSX3:2:1451:20401:33599_RG:Z:ILLUMINA-MSW-2765_SCR1_HXZD2 | 194702__GCA_900460955.1_00324 |
  | M_A00706:484:H25WWDSX3:2:2554:4698:1297_RG:Z:ILLUMINA-MSW-2765_SCR1_HXZD2 | 563038__E9FKL8__HMPREF0851_00827 |
  | M_A00706:484:H25WWDSX3:2:2519:31412:28025_RG:Z:ILLUMINA-MSW-2765_SCR1_HXZD2 |999425__K8MRR9__HMPREF9186_01101 |
