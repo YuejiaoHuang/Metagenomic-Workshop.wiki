@@ -131,12 +131,12 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 
 <details><summary>Extend to check files within the folder</summary>
 
->   GIL-1.bowtie2.out 
->   GIL-1.metaphlan4.txt  
->   HOR-1.bowtie2.out 
->   MSW-2765.metaphlan4.txt 
->   MSW-2765.bowtie2.out 
->   MSW-2765.metaphlan4.txt
+>   GIL-1.bowtie2.out <br/>
+>   GIL-1.metaphlan4.txt  <br/>
+>   HOR-1.bowtie2.out <br/>
+>   MSW-2765.metaphlan4.txt <br/>
+>   MSW-2765.bowtie2.out <br/>
+>   MSW-2765.metaphlan4.txt <br/>
 
 </details>
 
@@ -146,9 +146,9 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 
 <details><summary>Click</summary>
 
-#mpa_v30_CHOCOPhlAn_201901 
-#/projects/mjolnir1/apps/conda/metaphlan-3.0.14/bin/metaphlan /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw/MSW-2765.fq.gz --nproc 16 --read_min_len 30 --input_type fastq --bowtie2out MSW-2765.bowtie2.out -o MSW-2765.metaphlan4.txt --bowtie2db /home/jql545/data/FromJonas/Bowtie2DB --mpa3 --add_viruses
-#SampleID	Metaphlan_Analysis
+#mpa_v30_CHOCOPhlAn_201901 <br/>
+#/projects/mjolnir1/apps/conda/metaphlan-3.0.14/bin/metaphlan /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw/MSW-2765.fq.gz --nproc 16 --read_min_len 30 --input_type fastq --bowtie2out MSW-2765.bowtie2.out -o MSW-2765.metaphlan4.txt --bowtie2db /home/jql545/data/FromJonas/Bowtie2DB --mpa3 --add_viruses <br/>
+#SampleID	Metaphlan_Analysis <br/>
  |#clade_name | NCBI_tax_id | relative_abundance | additional_species | 
  | --- | --- | --- | --- | 
  | k__Bacteria | 2 | 81.89136 |  |
