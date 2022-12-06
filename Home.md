@@ -126,8 +126,37 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 > **Note:**
 > Before you run the scripts, remember to load the conda environment by using the command: `conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/`
  
- * check the output files
- 
+ * Check the output files
+
+  <details><summary>Extend to check files within the folder</summary>
+
+  GIL-1.bowtie2.out 
+  GIL-1.metaphlan4.txt 
+  HOR-1.bowtie2.out
+  MSW-2765.metaphlan4.txt
+  MSW-2765.bowtie2.out
+  MSW-2765.metaphlan4.txt
+
+  </details>
+ * Check the bowtie2.out
+
+ * Check the metaphlan4.txt
+
+ <details><summary>Click</summary>
+
+  #mpa_v30_CHOCOPhlAn_201901 
+  #/projects/mjolnir1/apps/conda/metaphlan-3.0.14/bin/metaphlan /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw/MSW-2765.fq.gz --nproc 16 --read_min_len 30 --input_type fastq --bowtie2out MSW-2765.bowtie2.out -o MSW-2765.metaphlan4.txt --bowtie2db /home/jql545/data/FromJonas/Bowtie2DB --mpa3 --add_viruses
+  #SampleID	Metaphlan_Analysis
+  #clade_name	NCBI_tax_id	relative_abundance	additional_species
+ | k__Bacteria | 2 | 81.89136 |  |
+ | --- | --- | --- | --- | 
+ | k__Viruses | 10239 | 18.03597 |  | 
+ | k__Archaea | 2157 | 0.07268 |  | 
+ | k__Bacteria\|p__Firmicutes | 2\|1239 | 30.84009 |  | 
+ | k__Bacteria\|p__Proteobacteria | 2\|1224 | 26.65484 |  | 
+ | k__Viruses\|p__Viruses_unclassified | 10239\| | 18.03597 |  | 
+
+ </details>
 
 3. Merge all output tables
  
