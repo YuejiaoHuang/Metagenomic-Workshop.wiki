@@ -143,6 +143,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  * Check the bowtie2.out
 
 <details><summary>Click</summary>
+
  | header of reads | assigned taxa_referene genome |
  | :--- | :--- |
  | M_A00706:484:H25WWDSX3:2:1451:20401:33599_RG:Z:ILLUMINA-MSW-2765_SCR1_HXZD2 | 194702__GCA_900460955.1_00324 |
