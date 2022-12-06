@@ -253,7 +253,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  
 <details><summary>Check the heatmap plot</summary>
 
- 
+ ![The heatmap plot](https://drive.google.com/file/d/12Y7es7FoZWp2y42ocvot9xrvSWTv0spc/view?usp=share_link)
 
 </details>
 
