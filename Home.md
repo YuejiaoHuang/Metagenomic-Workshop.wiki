@@ -1,0 +1,164 @@
+# Metagenomic Analysis on Ancient Samples
+
+## Introduction
+
+## Preparation steps
+
+1. Let's create a folder and copy the toy datasets to your working folder.
+
+```
+mkdir -p ~/metagenomic_workshop 
+cd ~/metagenomic_workshop
+cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
+```
+
+ <details><summary>Extend to check files within the folder</summary>
+
+ GIL-1.fq.gz  
+ HOR-1.fq.gz  
+ MSW-2765.fq.gz
+
+ </details>
+
+2. Install packages
+
+- <p><a href=https://github.com/biobakery/biobakery/wiki/metaphlan4> MetaPhlan4</a></p> 
+ 
+ ```
+ # copy the directory of MetaPhlan 4 to your working directory.
+ cp -r /projects/mjolnir1/people/hsf378/data/MetaPhlAn-4.beta.1 .
+ # activate the environment of MetaPhlan 3
+ conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
+ # update the software to version 4 by using pip install
+ pip install .
+ ```
+- <p><a href=https://github.com/SegataLab/hclust2> hclust2</a></p> Hclust2 is a package for plotting the heat-maps, which could be applied to visualize the abundance of species across samples from the Metaphlan results.
+ ```
+ # create a conda environment for hclust2
+ conda create --name hclust2
+ # activate the environment
+ conda activate hclust2
+ # install packages for running hclust2
+ conda install -c bioconda hclust2
+ ```
+  or you could just copy and paste the preinstalled conda environment to your conda environment
+ 
+ ```
+ cp -r /home/hsf378/.conda/envs/hclust2 /home/$USER-ID/.conda/envs
+ conda activate hclust2
+ ```
+
+- <p><a href=https://github.com/genomewalker/bam-filter> filterBAM</a></p> 
+
+ ```
+ # create a new conda environment for filterBAM
+ conda create --name bam-filter
+ # activate the environment
+ conda activate bam-filter
+ # install the packages required for running filterBAM
+ conda install -c conda-forge -c bioconda -c genomewalker bam-filter
+ ```
+  or you could just copy and paste the preinstalled conda environment to your conda environment
+ 
+ ```
+ cp -r /home/hsf378/.conda/envs/bam-filter /home/$USER-ID/.conda/envs
+ conda activate bam-filter
+ ```
+- <p><a href=https://metadmg-dev.github.io/metaDMG-core/getting-started.html> metaDMG</a></p> 
+ 
+ ```
+ # download the environment setting file for metaDMG
+ wget https://github.com/metaDMG-dev/metaDMG-core/raw/main/environment.yaml 
+ # install the packages required for running metaDMG and creat the corresponding conda environment
+ conda env create --file environment.yaml
+ ```
+  or you could just copy and paste the preinstalled conda environment to your conda environment
+ 
+ ```
+ cp -r /home/hsf378/.conda/envs/metaDMG /home/$USER-ID/.conda/envs
+ conda activate metaDMG
+ ```
+## Metagenomic screening
+
+1. Load the working environment and make a folder to for the results 
+ ```
+ mkdir Metaphlan
+ cd Metaphlan
+ conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
+ ```
+2. Run metagenomic screening on Metaphlan
+ 
+- if you only have one sample, eg. GIL-1.fq.gz
+ ```
+ metaphlan  GIL-1.fq.gz \
+  --nproc 16 \
+  --read_min_len 30 \
+  --input_type fastq \
+  --bowtie2out GIL-1.bowtie2.out \
+  -o GIL-1.metaphlan4.txt \
+  --bowtie2db /projects/mjolnir1/people/tmk528/SharedData/Databases/Metaphlan4 
+ ```
+ By default, metaphlan perfrom the metagenomic profiling on bacteria, archaea and eukaryotes. If you want to include the viruses, you have to **change the bowtie2 database which set up for Metaphlan 3** and add extra parameters `--mpa3 --add_viruses` as the following command:
+ 
+ ```
+ metaphlan  GIL-1.fq.gz \
+  --nproc 16 \
+  --read_min_len 30 \
+  --input_type fastq \
+  --bowtie2out GIL-1.bowtie2.out \
+  -o GIL-1.metaphlan4.txt \
+  --bowtie2db /home/jql545/data/FromJonas/Bowtie2DB \
+  --mpa3 \
+  --add_viruses
+ ```
+- if you perfrom metagenomic profiling on multiple samples
+  
+ 1. Prepare a file including all samples for the downstream metagenomic screening.
+ 
+ ```
+ cp /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/Samples.txt .
+ ```
+ 2. Run the script for running metaphlan in parallel.
+ ```
+ cp /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/Metaphlan/metaphlan4.array.sh .
+ sbatch metaphlan4.array.sh
+ ```
+> **Note:**
+> Before you run the scripts, remember to load the conda environment by using the command: `conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/`
+
+3. Merge all output tables
+ 
+ ```
+ merge_metaphlan_tables.py *.metaphlan4.txt > merge.metaphlan4.txt 
+ ```
+
+4. Visualize the abundance profiles
+
+ Here, hclust2 is applied to generate the heatmap plot for the merged metaphlan abundance profiles. 
+
+ ```
+ conda deactivate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
+ conda activate hclust2
+ hclust2.py \
+  -i merge.metaphlan4.txt \
+  -o merge.sqrt_scale.png \
+  --skip_rows 1 \
+  --ftop 50 \
+  --f_dist_f correlation \
+  --s_dist_f braycurtis \
+  --cell_aspect_ratio 9 \
+  -s --fperc 99 \
+  --flabel_size 4 \
+  --legend_file merge.sqrt_scale.legend.png \
+  --max_flabel_len 100 \
+  --metadata_height 0.075 \
+  --no_slabels \
+  --dpi 300 \
+  --slinkage complete
+ ```
+
+## Validation and Authentication
+
+## Visualization
+
+## Reference
