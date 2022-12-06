@@ -251,6 +251,12 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
   --dpi 1000 \
  ```
  
+<details><summary>Check the heatmap plot</summary>
+
+ 
+
+</details>
+
 ## Validation and Authentication
 
 ## Visualization
