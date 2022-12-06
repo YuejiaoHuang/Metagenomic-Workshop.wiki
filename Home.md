@@ -253,7 +253,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  
 <details><summary>Check the heatmap plot</summary>
 
- ![The heatmap plot](https://drive.google.com/file/d/12Y7es7FoZWp2y42ocvot9xrvSWTv0spc/view?usp=share_link)
+ ![The heatmap plot](file:///Users/hsf378/Library/Caches/com.lemonmojo.RoyalTSX.App/LMFileTransferConnection/3a86e1d4-9af1-4e5e-8b38-e812566d87ed/L3Byb2plY3RzL21qb2xuaXIxL3Blb3BsZS9oc2YzNzgvZGF0YS9NZXRhZ2Vub21pY193b3Jrc2hvcC9NZXRhcGhsYW4=/final.metaphlan4_add_viruses.png)
 
 </details>
 
