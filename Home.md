@@ -134,9 +134,14 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  ```
  merge_metaphlan_tables.py *.metaphlan4.txt > merge.metaphlan4.txt 
  ```
- * check the merged abundance file
 
-
+ * Check the merged abundance file
+ * Modify the output for the downstream visualization.
+ 
+ ```
+ 
+ sed -n "2,2p" merge.metaphlan4_add_viruses.txt | cat - modify.merge.metaphlan4_add_viruses.txt | cut -f 1,3-5 | sed 's/.metaphlan4//g' 
+ ```
 4. Visualize the abundance profiles
 
  Here, hclust2 is applied to generate the heatmap plot for the merged metaphlan abundance profiles. 
