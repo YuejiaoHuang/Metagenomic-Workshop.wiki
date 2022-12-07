@@ -30,7 +30,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  # activate the environment of MetaPhlan 3
  conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
  # update the software to version 4 by using pip install
- pip install .
+ pip install -e .
  ```
 - <p><a href=https://github.com/SegataLab/hclust2> hclust2</a></p> Hclust2 is a package for plotting the heat-maps, which could be applied to visualize the abundance of species across samples from the Metaphlan results.
  ```
@@ -251,13 +251,44 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
   --dpi 1000 \
  ```
  
-<details><summary>Check the heatmap plot</summary>
-
- ![The heatmap plot](file:///Users/hsf378/Library/Caches/com.lemonmojo.RoyalTSX.App/LMFileTransferConnection/3a86e1d4-9af1-4e5e-8b38-e812566d87ed/L3Byb2plY3RzL21qb2xuaXIxL3Blb3BsZS9oc2YzNzgvZGF0YS9NZXRhZ2Vub21pY193b3Jrc2hvcC9NZXRhcGhsYW4=/final.metaphlan4_add_viruses.png)
-
-</details>
+* Check the heatmap plot
+ 
+ ```
+ scp /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/Metaphlan/final.metaphlan4_add_viruses.png .
+ ```
 
 ## Validation and Authentication
+
+1. Align reads to the GTDB database including representative reference genomes of bacteria, archaea, viruses and eukaryotes.
+
+```
+bowtie2 -x gtdb-r202-organelles-viruses \
+    -p 8 \
+    -q -U GIL-1.fq.gz \
+    --maxins 500 --rg-id ILLUMINA-$SAMPLE --rg SM:$SAMPLE --rg PL:illumina --rg PU:ILLUMINA-$SAMPLE \
+    -k 16 --np 1 --mp "1,1" --rdg "0,1" --rfg "0,1" --score-min "L,0,-0.05" --very-sensitive --no-unal \
+    | samtools view -@ 24 -b -F 4 \
+    | samtools sort -@ 2 -O bam - > GIL-1.vanilla.sorted.bam
+```
+
+> **Note:**
+> If we have multiple samples, we could run the alignment in parallel by using the following scripts
+> ```
+> #!/bin/bash
+
+> #SBATCH -c 24
+> #SBATCH --mem-per-cpu 10000
+> #SBATCH --time 7-00
+> #SBATCH --array=1-X%10 ##replace X with the number of samples
+
+> FASTQ_DIRECTORY=/PATH TO SEQUENCING RESULTS/
+> SAMPLE_LIST=/PATH TO SAMPLES/Samples.txt
+> DB=/PATH TO THE DATABASE/prefix of the db index
+
+> SAMPLE=$(sed -n "$SLURM_ARRAY_TASK_ID"p $SAMPLE_LIST)
+
+> bowtie2 -x $DB -U $FASTQ_DIRECTORY/$SAMPLE.fq.gz -p 24 --maxins 500 --rg-id ILLUMINA-$SAMPLE --rg SM:$SAMPLE --rg PL:illumina --rg PU:ILLUMINA-$SAMPLE -k 16 --np 1 --mp "1,1" --rdg "0,1" --rfg "0,1" --score-min "L,0,-0.05" --very-sensitive --no-unal  | samtools view -@ 24 -b -F 4 - | samtools sort -@ 2 -O bam - > $SAMPLE.vanilla.sorted.bam
+> ```
 
 ## Visualization
 
