@@ -193,7 +193,7 @@ ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 3. Merge all output tables
  
  ```
- merge_metaphlan_tables.py *.metaphlan4.txt > merge.metaphlan4.txt 
+ /projects/mjolnir1/people/hsf378/data/MetaPhlAn-4.beta.1/metaphlan/utils/merge_metaphlan_tables.py *.metaphlan4.txt > merge.metaphlan4.txt 
  ```
 
  * Check the merged abundance file
