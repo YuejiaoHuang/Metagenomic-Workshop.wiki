@@ -219,8 +219,8 @@ ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 
  * Modify the output for the downstream visualization. 
  ```
- grep -E "(^ID)|(s__)" merge.metaphlan4_add_viruses.txt | grep -v "t__" | sed "s/.*s__//g" > modify.merge.metaphlan4.txt
- sed -n "2,2p" merge.metaphlan4_add_viruses.txt | cat - modify.merge.metaphlan4.txt | cut -f 1,3-5 | sed 's/.metaphlan4//g' > final.merge.metaphlan4.txt
+ grep -E "(^ID)|(s__)" merge.metaphlan4.txt | grep -v "t__" | sed "s/.*s__//g" > modify.merge.metaphlan4.txt
+ sed -n "2,2p" merge.metaphlan4.txt | cat - modify.merge.metaphlan4.txt | cut -f 1,3-5 | sed 's/.metaphlan4//g' > final.merge.metaphlan4.txt
  ```
  * Check the modified abundance file
  ```
