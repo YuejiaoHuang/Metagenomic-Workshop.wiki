@@ -296,7 +296,7 @@ bowtie2 -x gtdb-r202-organelles-viruses \
 >     798853 (7.93%) aligned >1 times <br/>
 > 15.29% overall alignment rate <br/>
 
-After the mapping steps, we will remove the duplicates reads with <p><a href=https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-> Picard MarkDuplicates </a></p>.
+After the mapping steps, we will remove the duplicates reads with Picard MarkDuplicates.
 
 ```
 module load picard/2.15.0
