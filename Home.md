@@ -273,7 +273,7 @@ bowtie2 -x gtdb-r202-organelles-viruses \
 
 > **Note:**
 > If we have multiple samples, we could run the alignment in parallel by using the following scripts
-> ```
+```
 > #!/bin/bash
 
 > #SBATCH -c 24
@@ -288,7 +288,7 @@ bowtie2 -x gtdb-r202-organelles-viruses \
 > SAMPLE=$(sed -n "$SLURM_ARRAY_TASK_ID"p $SAMPLE_LIST)
 
 > bowtie2 -x $DB -U $FASTQ_DIRECTORY/$SAMPLE.fq.gz -p 24 --maxins 500 --rg-id ILLUMINA-$SAMPLE --rg SM:$SAMPLE --rg PL:illumina --rg PU:ILLUMINA-$SAMPLE -k 16 --np 1 --mp "1,1" --rdg "0,1" --rfg "0,1" --score-min "L,0,-0.05" --very-sensitive --no-unal  | samtools view -@ 24 -b -F 4 - | samtools sort -@ 2 -O bam - > $SAMPLE.vanilla.sorted.bam
-> ```
+```
 
 ## Visualization
 
