@@ -20,7 +20,7 @@ After the exercise, you will be able to:
 ```
 mkdir -p ~/metagenomic_workshop 
 cd ~/metagenomic_workshop
-ln -S /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
+ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 ```
 
  <details><summary>Extend to check files within the folder</summary>
