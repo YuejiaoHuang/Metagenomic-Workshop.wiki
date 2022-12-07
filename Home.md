@@ -268,6 +268,12 @@ ln -S /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  scp /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/Metaphlan/final.metaphlan4_add_viruses.png .
  ```
 
+> **Note:**
+> Here is the final results for the MetaPhlan 
+>  ```
+> ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/Metaphlan/
+>  ```
+
 ## Validation and Authentication
 
 1. Align reads to the GTDB database including representative reference genomes of bacteria, archaea, viruses and eukaryotes.
@@ -313,13 +319,13 @@ picard MarkDuplicates I=GIL-1.vanilla.sorted.bam O=GIL-1.vanilla.rmdup.bam M=GIL
 #SBATCH -c 24
 #SBATCH --mem-per-cpu 10000
 #SBATCH --time 7-00
-#SBATCH --array=1-X%10 ##replace X with the number of samples
+#SBATCH --array=1-3%3 ##replace 3 with the number of samples you run
  
 module load openjdk/13.0.1 bowtie2/2.4.2 picard/2.15.0
 
 FASTQ_DIRECTORY=/PATH TO SEQUENCING RESULTS/
 SAMPLE_LIST=/PATH TO SAMPLES/Samples.txt
-DB=/PATH TO THE DATABASE/prefix of the db index
+DB=/home/tmk528/data/db/Vanilla/gtdb-r202-organelles-viruses #/PATH TO THE DATABASE/prefix of the db index
 SAMPLE=$(sed -n "$SLURM_ARRAY_TASK_ID"p $SAMPLE_LIST)
 
 bowtie2 -x $DB -U $FASTQ_DIRECTORY/$SAMPLE.fq.gz -p 24 \
@@ -337,9 +343,23 @@ picard MarkDuplicates I=$SAMPLE.vanilla.sorted.bam O=$SAMPLE.vanilla.rmdup.bam M
 2. Filter out the noise from multiple aligned reads, and those reference genomes with uneven coverage by using FilterBAM.
 
 ```
-filterBAM -t 24 -p GIL-1.hires \
-  -r /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/gtdb-r202-organelles-viruses-hires.len.map GIL-1.hires.rmdup.bam
+#!/bin/bash
+
+#SBATCH -c 24
+#SBATCH --mem-per-cpu 3000
+#SBATCH --time 7-00
+#SBATCH --array=1-3%3
+
+SAMPLE_LIST=/projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/Samples.txt
+#DB=/home/tmk528/data/db/Vanilla/gtdb-r202-organelles-viruses
+DB=/projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/gtdb-r202-organelles-viruses-hires
+SAMPLE=$(sed -n "$SLURM_ARRAY_TASK_ID"p $SAMPLE_LIST)
+path=/projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/filterBAM/hires/bowtie2
+
+filterBAM -t 24 -p $SAMPLE.hires -r $DB.len.map $path/$SAMPLE.hires.rmdup.bam
 ```
+
+For example on the GIL-1 sample:
 
 > INFO ::: 2022-12-07 05:37:49 ::: Loading BAM file  <br/>
 > INFO ::: 2022-12-07 05:37:51 ::: BAM index not found. Indexing... <br/>
@@ -406,9 +426,9 @@ conda activate /home/hsf378/.conda/envs/metaDMG
 ```
 metaDMG config --config-file meta_workshop.hires.lca.yaml \
   --custom-database \
-  --names /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/names.dmp \
-  --nodes /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/nodes.dmp \
-  --acc2tax /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/acc2taxid.map.gz \
+  --names /home/tmk528/data/db/Vanilla/gtdb-r202-organelles-viruses/names.dmp \
+  --nodes /home/tmk528/data/db/Vanilla/gtdb-r202-organelles-viruses/nodes.dmp \
+  --acc2tax /home/tmk528/data/db/Vanilla/gtdb-r202-organelles-viruses/acc2taxid.map.gz \
   --metaDMG-cpp /home/tmk528/data/bin/metaDMG-cpp/metaDMG-cpp \
   --parallel-samples 1 \
   --cores-per-sample 8 \
@@ -457,6 +477,12 @@ metaDMG dashboard --results /PATH TO METADMG RESULTS FOLDER/ --port 8050 --serve
 ```
 http://localhost:8050/
 ```
+
+> **Note:**
+> Here is the final results for the filterBAM and 
+>  ```
+> ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/filterBAM/
+>  ```
 
 ## Visualization
 
