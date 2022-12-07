@@ -289,12 +289,12 @@ bowtie2 -x gtdb-r202-organelles-viruses \
 
 * Check the alignment results:
 
-> 10073353 reads; of these:
->   10073353 (100.00%) were unpaired; of these:
->     8532659 (84.71%) aligned 0 times
->     741841 (7.36%) aligned exactly 1 time
->     798853 (7.93%) aligned >1 times
-> 15.29% overall alignment rate
+> 10073353 reads; of these: <br/>
+>   10073353 (100.00%) were unpaired; of these: <br/>
+>     8532659 (84.71%) aligned 0 times <br/>
+>     741841 (7.36%) aligned exactly 1 time <br/>
+>     798853 (7.93%) aligned >1 times <br/>
+> 15.29% overall alignment rate <br/>
 
 After the mapping steps, we will remove the duplicates reads with <p><a href=https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-> Picard MarkDuplicates </a></p>.
 
