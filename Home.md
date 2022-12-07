@@ -18,8 +18,8 @@ After the exercise, you will be able to:
 1. Let's create a folder and copy the toy datasets to your working folder.
 
 ```
-mkdir -p ~/metagenomic_workshop 
-cd ~/metagenomic_workshop
+mkdir -p ./metagenomic_workshop 
+cd ./metagenomic_workshop
 ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 ```
 
