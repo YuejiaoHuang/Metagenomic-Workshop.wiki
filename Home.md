@@ -271,24 +271,119 @@ bowtie2 -x gtdb-r202-organelles-viruses \
     | samtools sort -@ 2 -O bam - > GIL-1.vanilla.sorted.bam
 ```
 
+> Here the parameter `-k 16`: maximum 16 alignments per reads.
+> `--maxins 500`: the maximum of reads length is 500bp.
+> `--rg-id ILLUMINA-$SAMPLE --rg SM:$SAMPLE --rg PL:illumina --rg PU:ILLUMINA-$SAMPLE`: set the flag for header.
+> `--np 1 --mp "1,1" --rdg "0,1" --rfg "0,1" --score-min "L,0,-0.05"`: specify how bowtie2 scores the alignments.
+
+* Check the alignment results:
+
+> 10073353 reads; of these:
+>   10073353 (100.00%) were unpaired; of these:
+>     8532659 (84.71%) aligned 0 times
+>     741841 (7.36%) aligned exactly 1 time
+>     798853 (7.93%) aligned >1 times
+> 15.29% overall alignment rate
+
+After the mapping steps, we will remove the duplicates reads with <p><a href=https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-> Picard MarkDuplicates </a></p>.
+
+```
+module load picard/2.15.0
+picard MarkDuplicates I=GIL-1.vanilla.sorted.bam O=GIL-1.vanilla.rmdup.bam M=GIL-1.rmdup.txt AS=True REMOVE_DUPLICATES=True
+```
+
 > **Note:**
 > If we have multiple samples, we could run the alignment in parallel by using the following scripts
+
+<details><summary>Click</summary>
+
 ```
-> #!/bin/bash
+#!/bin/bash
+#SBATCH -c 24
+#SBATCH --mem-per-cpu 10000
+#SBATCH --time 7-00
+#SBATCH --array=1-X%10 ##replace X with the number of samples
+ 
+module load openjdk/13.0.1 bowtie2/2.4.2 picard/2.15.0
 
-> #SBATCH -c 24
-> #SBATCH --mem-per-cpu 10000
-> #SBATCH --time 7-00
-> #SBATCH --array=1-X%10 ##replace X with the number of samples
+FASTQ_DIRECTORY=/PATH TO SEQUENCING RESULTS/
+SAMPLE_LIST=/PATH TO SAMPLES/Samples.txt
+DB=/PATH TO THE DATABASE/prefix of the db index
+SAMPLE=$(sed -n "$SLURM_ARRAY_TASK_ID"p $SAMPLE_LIST)
 
-> FASTQ_DIRECTORY=/PATH TO SEQUENCING RESULTS/
-> SAMPLE_LIST=/PATH TO SAMPLES/Samples.txt
-> DB=/PATH TO THE DATABASE/prefix of the db index
+bowtie2 -x $DB -U $FASTQ_DIRECTORY/$SAMPLE.fq.gz -p 24 \
+--maxins 500 --rg-id ILLUMINA-$SAMPLE --rg SM:$SAMPLE --rg PL:illumina --rg PU:ILLUMINA-$SAMPLE \ 
+-k 16 --np 1 --mp "1,1" --rdg "0,1" --rfg "0,1" --score-min "L,0,-0.05" \
+--very-sensitive --no-unal  | samtools view -@ 24 -b -F 4 - \
+| samtools sort -@ 2 -O bam - > $SAMPLE.vanilla.sorted.bam
 
-> SAMPLE=$(sed -n "$SLURM_ARRAY_TASK_ID"p $SAMPLE_LIST)
+picard MarkDuplicates I=$SAMPLE.vanilla.sorted.bam O=$SAMPLE.vanilla.rmdup.bam M=$SAMPLE.rmdup.txt AS=True REMOVE_DUPLICATES=True
 
-> bowtie2 -x $DB -U $FASTQ_DIRECTORY/$SAMPLE.fq.gz -p 24 --maxins 500 --rg-id ILLUMINA-$SAMPLE --rg SM:$SAMPLE --rg PL:illumina --rg PU:ILLUMINA-$SAMPLE -k 16 --np 1 --mp "1,1" --rdg "0,1" --rfg "0,1" --score-min "L,0,-0.05" --very-sensitive --no-unal  | samtools view -@ 24 -b -F 4 - | samtools sort -@ 2 -O bam - > $SAMPLE.vanilla.sorted.bam
 ```
+
+</details>
+
+2. Filter out the noise from multiple aligned reads, and those reference genomes with uneven coverage by using FilterBAM.
+
+```
+filterBAM -t 24 -p GIL-1.hires \
+  -r /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/gtdb-r202-organelles-viruses-hires.len.map GIL-1.hires.rmdup.bam
+```
+
+> INFO ::: 2022-12-07 05:37:49 ::: Loading BAM file
+> INFO ::: 2022-12-07 05:37:51 ::: BAM index not found. Indexing...
+> INFO ::: 2022-12-07 05:37:55 ::: Reloading BAM file
+> INFO ::: 2022-12-07 05:37:56 ::: Found 140,239 reference sequences
+> INFO ::: 2022-12-07 05:37:56 ::: Removing references without mappings or less than 10 reads...
+> INFO ::: 2022-12-07 05:37:56 ::: Keeping 22,010 references
+> INFO ::: 2022-12-07 05:37:56 ::: Processing 96 chunks of 230 references each
+> INFO ::: 2022-12-07 05:47:05 ::: Writing reference statistics to GIL-1.vanilla_stats.tsv.gz
+> INFO ::: 2022-12-07 05:47:08 ::: Filtering stats...
+> INFO ::: 2022-12-07 05:47:08 ::: ::: min_read_count >= 10 & min_read_length >= 30 & min_avg_read_ani >= 90.0 & min_expected_breadth_ratio >= 0.5 & min_breadth >= 0 & min_coverage_evenness >= 0 & min_coverage_mean >= 0
+> INFO ::: 2022-12-07 05:47:08 ::: Saving filtered stats...
+> INFO ::: 2022-12-07 05:47:10 ::: Writing filtered BAM file... (be patient)
+> INFO ::: 2022-12-07 05:47:11 ::: ::: Filtering 20,858 references sequentially...
+> INFO ::: 2022-12-07 05:47:58 ::: BAM index not found. Indexing...
+> INFO ::: 2022-12-07 05:48:01 ::: ALL DONE.
+
+* Check how much noise did we filter out:
+
+```
+### The number of aligned reads
+
+# 7,703,509
+samtools view -c ../bowtie2/GIL-1.hires.rmdup.bam
+# 6,888,515
+samtools view -c GIL-1.hires.filtered.bam 
+
+### The number of reference genomes
+
+# 57,576
+samtools view ../bowtie2/GIL-1.hires.rmdup.bam | cut -f3 | sort -u | wc -l
+# 20,858
+samtools view  GIL-1.hires.filtered.bam |cut -f3 | sort -u | wc -l
+
+# 22,010
+zcat GIL-1.hires_stats.tsv.gz | sed "1d"  | wc -l
+# 20,858
+zcat GIL-1.hires_stats-filtered.tsv.gz | sed "1d"  | wc -l
+
+```
+
+* Check the summary statistic result of filterBAM
+
+```
+# overview
+zcat GIL-1.hires_stats-filtered.tsv.gz | less -S
+# extract the columns we may be interested in
+zcat GIL-1.hires_stats-filtered.tsv.gz \
+| csvtk cut -t -T -f "reference,n_reads,read_ani_mean,read_ani_std,coverage_mean,breadth,breadth_exp_ratio,cov_evenness,tax_abund_read" \
+| csvtk sort -t -T -k "n_reads:Nr" | less -S
+
+```
+3. Assess the damage pattern
+
+
 
 ## Visualization
 
