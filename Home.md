@@ -394,7 +394,69 @@ zcat GIL-1.hires_stats-filtered.tsv.gz \
 
 3. Assess the damage pattern
 
+Here, we apply the metaDMG to estimate the damage over taxa within samples (LCA mode).
 
+* Load the metaDMG working environment
+
+```
+conda activate /home/hsf378/.conda/envs/metaDMG
+```
+* Generate the config file 
+
+```
+metaDMG config --config-file meta_workshop.hires.lca.yaml \
+  --custom-database \
+  --names /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/names.dmp \
+  --nodes /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/nodes.dmp \
+  --acc2tax /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/acc2taxid.map.gz \
+  --metaDMG-cpp /home/tmk528/data/bin/metaDMG-cpp/metaDMG-cpp \
+  --parallel-samples 1 \
+  --cores-per-sample 8 \
+  --output-dir ~/hsf378/data/Metagenomic_workshop/filterBAM/hires/metaDMG \ ### change the path
+  --max-position 15 \
+  --lca-rank '' ' ' \
+  --min-similarity-score 0.95 \
+  --max-similarity-score 1 \
+  --damage-mode lca \
+  --weight-type 1 \
+  --forward-only GIL-1.hires.filtered.bam HOR-1.hires.filtered.bam MSW-2765.hires.filtered.bam
+```
+
+* Compute the results
+
+```
+sbatch metaDMG.hires.compute.sh
+```
+
+<details><summary>The details on metaDMG.hires.compute.sh</summary>
+
+```
+#!/bin/bash
+
+#SBATCH -c 24
+#SBATCH --mem-per-cpu 8000
+#SBATCH --time=07:00:00
+
+conda activate /projects/mjolnir1/people/hsf378/.conda/envs/metaDMG
+metaDMG compute ~/hsf378/data/Metagenomic_workshop/filterBAM/hires/metaDMG/meta_workshop.hires.lca.yaml
+
+```
+
+</details>
+
+* Check the results
+  1. open a new terminal and run the following code:
+
+```
+ssh -L 8050:localhost:8050 XXX@mjolnirhead01fl.unicph.domain
+conda activate /home/hsf378/.conda/envs/metaDMG
+metaDMG dashboard --results /PATH TO METADMG RESULTS FOLDER/ --port 8050 --server
+```
+  2. open your browser
+
+```
+http://localhost:8050/
+```
 
 ## Visualization
 
