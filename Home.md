@@ -20,7 +20,7 @@ After the exercise, you will be able to:
 ```
 mkdir -p ~/metagenomic_workshop 
 cd ~/metagenomic_workshop
-cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
+ln -S /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 ```
 
  <details><summary>Extend to check files within the folder</summary>
@@ -110,7 +110,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
   -o GIL-1.metaphlan4.txt \
   --bowtie2db /projects/mjolnir1/people/tmk528/SharedData/Databases/Metaphlan4 
  ```
- By default, metaphlan perfrom the metagenomic profiling on bacteria, archaea and eukaryotes. If you want to include the viruses, you have to **change the bowtie2 database which set up for Metaphlan 3** and add extra parameters `--mpa3 --add_viruses` as the following command:
+ By default, metaphlan perform the metagenomic profiling on bacteria, archaea and eukaryotes. If you want to include the viruses, you have to **change the bowtie2 database which set up for Metaphlan 3** and add extra parameters `--mpa3 --add_viruses` as the following command:
  
  ```
  metaphlan  GIL-1.fq.gz \
@@ -119,11 +119,11 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
   --input_type fastq \
   --bowtie2out GIL-1.bowtie2.out \
   -o GIL-1.metaphlan4.txt \
-  --bowtie2db /home/jql545/data/FromJonas/Bowtie2DB \
+  --bowtie2db /home/tmk528/data/SharedData/Databases/Metaphlan3 \
   --mpa3 \
   --add_viruses
  ```
-- if you perfrom metagenomic profiling on multiple samples
+- if you perform metagenomic profiling on multiple samples
   
  1. Prepare a file including all samples for the downstream metagenomic screening.
  
@@ -155,7 +155,7 @@ cp -r /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
 
 <details><summary>Click</summary>
 
- | header of reads | assigned taxa_referene genome |
+ | header of reads | marker gene |
  | :--- | :--- |
  | M_A00706:484:H25WWDSX3:2:1451:20401:33599_RG:Z:ILLUMINA-MSW-2765_SCR1_HXZD2 | 194702__GCA_900460955.1_00324 |
  | M_A00706:484:H25WWDSX3:2:2554:4698:1297_RG:Z:ILLUMINA-MSW-2765_SCR1_HXZD2 | 563038__E9FKL8__HMPREF0851_00827 |
@@ -460,6 +460,6 @@ http://localhost:8050/
 
 ## Visualization
 
-
+**TBC**
 
 ## Reference
