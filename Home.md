@@ -341,21 +341,21 @@ filterBAM -t 24 -p GIL-1.hires \
   -r /projects/mjolnir1/data/databases/GTDB-Hires/2022-05-15/gtdb-r202-organelles-viruses-hires.len.map GIL-1.hires.rmdup.bam
 ```
 
-> INFO ::: 2022-12-07 05:37:49 ::: Loading BAM file
-> INFO ::: 2022-12-07 05:37:51 ::: BAM index not found. Indexing...
-> INFO ::: 2022-12-07 05:37:55 ::: Reloading BAM file
-> INFO ::: 2022-12-07 05:37:56 ::: Found 140,239 reference sequences
-> INFO ::: 2022-12-07 05:37:56 ::: Removing references without mappings or less than 10 reads...
-> INFO ::: 2022-12-07 05:37:56 ::: Keeping 22,010 references
-> INFO ::: 2022-12-07 05:37:56 ::: Processing 96 chunks of 230 references each
-> INFO ::: 2022-12-07 05:47:05 ::: Writing reference statistics to GIL-1.vanilla_stats.tsv.gz
-> INFO ::: 2022-12-07 05:47:08 ::: Filtering stats...
-> INFO ::: 2022-12-07 05:47:08 ::: ::: min_read_count >= 10 & min_read_length >= 30 & min_avg_read_ani >= 90.0 & min_expected_breadth_ratio >= 0.5 & min_breadth >= 0 & min_coverage_evenness >= 0 & min_coverage_mean >= 0
-> INFO ::: 2022-12-07 05:47:08 ::: Saving filtered stats...
-> INFO ::: 2022-12-07 05:47:10 ::: Writing filtered BAM file... (be patient)
-> INFO ::: 2022-12-07 05:47:11 ::: ::: Filtering 20,858 references sequentially...
-> INFO ::: 2022-12-07 05:47:58 ::: BAM index not found. Indexing...
-> INFO ::: 2022-12-07 05:48:01 ::: ALL DONE.
+> INFO ::: 2022-12-07 05:37:49 ::: Loading BAM file  <br/>
+> INFO ::: 2022-12-07 05:37:51 ::: BAM index not found. Indexing... <br/>
+> INFO ::: 2022-12-07 05:37:55 ::: Reloading BAM file <br/>
+> INFO ::: 2022-12-07 05:37:56 ::: Found 140,239 reference sequences <br/>
+> INFO ::: 2022-12-07 05:37:56 ::: Removing references without mappings or less than 10 reads... <br/>
+> INFO ::: 2022-12-07 05:37:56 ::: Keeping 22,010 references <br/>
+> INFO ::: 2022-12-07 05:37:56 ::: Processing 96 chunks of 230 references each <br/>
+> INFO ::: 2022-12-07 05:47:05 ::: Writing reference statistics to GIL-1.vanilla_stats.tsv.gz <br/>
+> INFO ::: 2022-12-07 05:47:08 ::: Filtering stats... <br/>
+> INFO ::: 2022-12-07 05:47:08 ::: ::: min_read_count >= 10 & min_read_length >= 30 & min_avg_read_ani >= 90.0 & min_expected_breadth_ratio >= 0.5 & min_breadth >= 0 & min_coverage_evenness >= 0 & min_coverage_mean >= 0 <br/>
+> INFO ::: 2022-12-07 05:47:08 ::: Saving filtered stats...  <br/>
+> INFO ::: 2022-12-07 05:47:10 ::: Writing filtered BAM file... (be patient) <br/>
+> INFO ::: 2022-12-07 05:47:11 ::: ::: Filtering 20,858 references sequentially... <br/>
+> INFO ::: 2022-12-07 05:47:58 ::: BAM index not found. Indexing... <br/>
+> INFO ::: 2022-12-07 05:48:01 ::: ALL DONE. <br/>
 
 * Check how much noise did we filter out:
 
