@@ -40,6 +40,8 @@ ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  cp -r /projects/mjolnir1/people/hsf378/data/MetaPhlAn-4.beta.1 .
  # activate the environment of MetaPhlan 3
  conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
+ # enter the metaphlan 4 folder
+ cd /MetaPhlAn-4.beta.1
  # update the software to version 4 by using pip install
  pip install .
  ```
