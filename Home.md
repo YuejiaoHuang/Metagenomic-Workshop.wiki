@@ -41,7 +41,7 @@ ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  # activate the environment of MetaPhlan 3
  conda activate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
  # update the software to version 4 by using pip install
- pip install -e .
+ pip install .
  ```
 - <p><a href=https://github.com/SegataLab/hclust2> hclust2</a></p> Hclust2 is a package for plotting the heat-maps, which could be applied to visualize the abundance of species across samples from the Metaphlan results.
  ```
