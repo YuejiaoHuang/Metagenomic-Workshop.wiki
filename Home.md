@@ -248,7 +248,7 @@ ln -s /projects/mjolnir1/people/hsf378/data/Metagenomic_workshop/raw .
  Here, hclust2 is applied to generate the heatmap plot for the merged metaphlan abundance profiles. 
 
  ```
- conda deactivate /projects/mjolnir1/apps/conda/metaphlan-3.0.14/
+ conda deactivate 
  conda activate /home/hsf378/.conda/envs/hclust2
  hclust2.py \
   -i final.merge.metaphlan4.txt \
